@@ -6,8 +6,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.view.Window;
 import android.webkit.WebViewClient;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
+import android.widget.Toast;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.app.ActivityManager.TaskDescription;
@@ -31,7 +33,12 @@ public class MainActivity extends Activity {
                 else {
                     Intent i = new Intent(Intent.ACTION_VIEW);
                     i.setData(Uri.parse(url));
-                    startActivity(i);
+                    try {
+                        startActivity(i);
+                    } catch (ActivityNotFoundException e) {
+                        Toast.makeText(MainActivity.this, "No app found to open " + url,
+                                Toast.LENGTH_SHORT).show();
+                    }
                     return true;
                 }
             }
